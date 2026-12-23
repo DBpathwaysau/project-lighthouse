@@ -122,9 +122,93 @@ button.secondary{background:#fff;color:var(--ink);border:2px solid #dce9e6}butto
 <div class="screen active" data-screen="start">
 <div class="emoji">🧺</div><h1>Laundry</h1>
 <p>I’ll hold onto the washing so you don’t have to.</p>
-<div class="btns"><button onclick="go('running')">START</button></div>
+<div class="btns">
+  <button onclick="go('wash-step-1')">
+    HELP ME START A WASH
+  </button>
+  <button class="secondary" onclick="go('running')">
+    MY WASH IS ALREADY RUNNING
+  </button>
 </div>
+</div>
+  
+<div class="screen" data-screen="wash-step-1">
+  <div class="emoji">🧺</div>
+  <h2>Let's get your washing ready</h2>
+  <p>Gather the clothes you want to wash.</p>
 
+  <div class="btns">
+    <button onclick="go('wash-step-2')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  <div class="screen" data-screen="wash-step-2">
+  <div class="emoji">👖</div>
+  <h2>Check the pockets</h2>
+  <p>Take everything out of the pockets.</p>
+
+  <div class="btns">
+    <button onclick="go('wash-step-3')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  <div class="screen" data-screen="wash-step-3">
+  <div class="emoji">👕</div>
+  <h2>Sort your washing</h2>
+  <p>Put aside any clothes that need a separate wash.</p>
+
+  <div class="btns">
+    <button onclick="go('wash-step-4')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  <div class="screen" data-screen="wash-step-4">
+  <div class="emoji">🫧</div>
+  <h2>Load the machine</h2>
+  <p>Put your washing into the machine, leaving enough room for it to move around.</p>
+
+  <div class="btns">
+    <button onclick="go('wash-step-5')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  div class="screen" data-screen="wash-step-5">
+  <div class="emoji">🧴</div>
+  <h2>Add detergent</h2>
+  <p>Add the correct amount of laundry detergent for your load.</p>
+
+  <div class="btns">
+    <button onclick="go('wash-step-6')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  <div class="screen" data-screen="wash-step-6">
+  <div class="emoji">⚙️</div>
+  <h2>Choose your wash cycle</h2>
+  <p>Select the wash cycle suitable for your clothes.</p>
+
+  <div class="btns">
+    <button onclick="go('wash-step-7')">
+      DONE — NEXT STEP
+    </button>
+  </div>
+</div>
+  <div class="screen" data-screen="wash-step-7">
+  <div class="emoji">▶️</div>
+  <h2>Start your wash</h2>
+  <p>Press the start button on your washing machine.</p>
+
+  <div class="btns">
+    <button onclick="go('running')">
+      MY WASH IS RUNNING
+    </button>
+  </div>
+</div>
 <div class="screen" data-screen="running">
 <div class="emoji">🫧</div><h2>Washing machine running?</h2>
 <p>Make sure the load is actually started before we set the reminder.</p>
@@ -243,7 +327,7 @@ button.secondary{background:#fff;color:var(--ink);border:2px solid #dce9e6}butto
 
 <script>
 let duration=60, dryerDuration=60;
-const order=['start','running','wait-start','duration','holding','holding-view','ten','finished','ten-more','recovery','remind-later','next-step','hang','dryer-running','dryer-wait','dryer-duration','dryer-holding','dryer-holding-view','dryer-finished','dryer-ten-more','put-away','done'];
+const order=['start','wash-step-1','wash-step-2','wash-step-3','wash-step-4','wash-step-5','wash-step-6','wash-step-7','running','wait-start','duration','holding','holding-view','ten','finished','ten-more','recovery','remind-later','next-step','hang','dryer-running','dryer-wait','dryer-duration','dryer-holding','dryer-holding-view','dryer-finished','dryer-ten-more','put-away','done'];
 
 function go(name){
   localStorage.setItem("lighthouse_laundry_screen", name);
