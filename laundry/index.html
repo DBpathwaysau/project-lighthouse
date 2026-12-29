@@ -302,8 +302,15 @@ button.secondary{background:#fff;color:var(--ink);border:2px solid #dce9e6}butto
 </div>
 
 <div class="screen" data-screen="dryer-holding-view">
-<div class="emoji">♨️</div><h2>Dryer task being held</h2><div class="timer" id="dryerDisplay">60 min</div>
-<p class="small">Use the testing controls below to simulate the alerts.</p>
+  <div class="emoji">♨️</div>
+  <h2>Dryer task being held</h2>
+  <div class="timer" id="dryerDisplay">60 min</div>
+
+  <p class="small">I'll remind you when it's time to come back.</p>
+
+  <div class="btns">
+    <button onclick="go('dryer-finished')">MY DRYER IS FINISHED</button>
+  </div>
 </div>
 
 <div class="screen" data-screen="dryer-finished">
