@@ -409,6 +409,9 @@ try {
   go('dryer-holding');
 }
   async function snoozeDryer(){
+    dryerDuration = 10;
+localStorage.setItem("lighthouse_laundry_dryer_duration", 10);
+document.getElementById('dryerDisplay').textContent = '10 min';
   const user = localStorage.getItem("lighthouse_user");
 
   try {
