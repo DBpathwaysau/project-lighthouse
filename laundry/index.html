@@ -308,12 +308,12 @@ button.secondary{background:#fff;color:var(--ink);border:2px solid #dce9e6}butto
 
 <div class="screen" data-screen="dryer-finished">
 <div class="emoji">👕</div><h2>Dryer should be done.</h2><p>Let’s close the loop while it’s here.</p>
-<div class="btns"><button onclick="go('put-away')">GET THE WASHING OUT</button><button class="yellow" onclick="go('dryer-ten-more')">GIVE ME 10 MINUTES</button></div>
+<div class="btns"><button onclick="go('put-away')">GET THE CLOTHES OUT OF THE DRYER</button><button class="yellow" onclick="go('dryer-ten-more')">GIVE ME 10 MINUTES</button></div>
 </div>
 
 <div class="screen" data-screen="dryer-ten-more">
 <div class="emoji">👍</div><h2>Okay.</h2><p>I’ll keep holding this bit too.</p>
-<div class="btns"><button onclick="go('dryer-holding-view')">THANKS</button></div>
+<div class="btns"><button onclick="snoozeDryer()">THANKS</button>
 </div>
 
 <div class="screen" data-screen="put-away">
@@ -400,6 +400,35 @@ try {
   console.error("Lighthouse dryer reminder request failed:", error);
 }
   go('dryer-holding');
+}
+  async function snoozeDryer(){
+  const user = localStorage.getItem("lighthouse_user");
+
+  try {
+    const response = await fetch(
+      "https://lighthouse-worker.danielle-64a.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "dryer_snooze",
+          user: user,
+          minutes: 10
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Dryer reminder request failed");
+    }
+
+    go('dryer-holding-view');
+  } catch (error) {
+    console.error(error);
+    alert("The dryer reminder couldn't be set. Please try again.");
+  }
 }
 function customDryer(){
   const n=parseInt(prompt('How many minutes will the dryer take?','60'),10);
