@@ -565,7 +565,6 @@ if (savedUser) {
 }
   if (requestedScreen && order.includes(requestedScreen)) {
   go(requestedScreen);
-    alert("Opening screen: " + requestedScreen);
   window.history.replaceState({}, document.title, window.location.pathname);
 } else if (startPoint === "washer") {
   go("running");
